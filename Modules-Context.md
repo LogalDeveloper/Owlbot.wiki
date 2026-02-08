@@ -119,6 +119,7 @@ async def stats_page(ctx: RouteContext) -> dict:
 | Field | Type | Description |
 |-------|------|-------------|
 | `request` | `aiohttp.web.Request` | The aiohttp request object. Access query params, body, headers, path info, etc. |
+| `match_info` | `dict[str, str]` | Captured path parameters from `{name}` patterns. Empty dict for plain routes. |
 | `module` | `ModuleContext` | The full module context with all services. |
 
 All `ModuleContext` services are available directly on `ctx` (see [Proxied Properties](#proxied-properties) below).
