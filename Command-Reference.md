@@ -34,3 +34,18 @@ For more information, see [Custom Commands](Custom-Commands).
 | `!listquotes` | | Send a link to the quotes list page. |
 
 For more information, see [Quotes](Quotes).
+
+## Timers
+
+| Command | Aliases | Description |
+|---------|---------|-------------|
+| `!addtimer` | | Create a new empty timer with an optional name. |
+| `!settimermessage` | | Set the message text for a timer. |
+| `!settimerinterval` | | Set the interval (simple duration or cron expression). |
+| `!settimerlines` | | Set minimum chat lines between firings. |
+| `!enabletimer` | | Enable a timer. |
+| `!disabletimer` | | Disable a timer. |
+| `!deletetimer` | | Permanently delete a timer. |
+| `!listtimers` | | Send a link to the timer list page. |
+
+For more information, see [Timers](Timers).
