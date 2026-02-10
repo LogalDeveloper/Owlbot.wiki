@@ -86,8 +86,13 @@ Modules may add their own config keys under their name. These appear in the conf
 
 ```yaml
 modules:
-  my_module:
+  custom_commands:
     enabled: true
-    greeting: "Hello"
-    max_retries: 3
+    max_nesting_depth: 4
 ```
+
+#### Custom Commands
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `max_nesting_depth` | `4` | Maximum nesting depth for placeholders. `$(` tokens encountered at or beyond this depth are treated as literal text. |
