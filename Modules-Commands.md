@@ -108,6 +108,8 @@ async def setup(ctx: ModuleContext) -> None:
 | `ctx.commands.unregister(name)` | Remove a command by name. Only works for commands owned by the calling module. |
 | `ctx.commands.get(name)` | Get a `CommandInfo` for a command by name or alias. Only returns commands owned by the calling module. |
 | `ctx.commands.exists(name)` | Check if a command name or alias is registered by any module. |
+| `ctx.commands.prefix` | Property: the command prefix character (e.g., `"!"`). |
+| `ctx.commands.module_commands` | Property: dict of commands registered by this module only (maps name to `CommandInfo`). |
 
 `CommandInfo` has these fields:
 

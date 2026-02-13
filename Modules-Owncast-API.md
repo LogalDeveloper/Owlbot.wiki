@@ -62,6 +62,7 @@ clients = await ctx.owncast_client.get_connected_clients()
 
 | Method | Description |
 |--------|-------------|
+| `base_url` | Property: the Owncast server base URL. |
 | `send_message(body)` | Send a chat message visible to all. |
 | `send_system_message(body)` | Send a system message visible to all. |
 | `send_action(body)` | Send an action message (like IRC `/me`). |

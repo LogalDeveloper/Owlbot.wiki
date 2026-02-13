@@ -56,7 +56,7 @@ A single token combining hours, minutes, and/or seconds. Minimum interval is 30 
 
 ### Cron Expressions
 
-Standard 5-field cron expressions for precise scheduling. Minimum gap between firings is 1 minute. Uses the [croniter](https://github.com/kiorky/croniter) library for parsing.
+Standard 5-field cron expressions for precise scheduling. Minimum gap between firings is 1 minute. Uses the [cronsim](https://github.com/cuu508/cronsim) library for parsing.
 
 | Example | Schedule |
 |---------|----------|

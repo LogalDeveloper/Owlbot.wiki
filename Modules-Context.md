@@ -18,7 +18,7 @@ async def setup(ctx: ModuleContext) -> None:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `module_name` | `str` | The module's name (filename without `.py`). |
+| `module_name` | `str` | The module's name (filename without `.py` for single-file modules, or directory name for packages). |
 | `config` | `ModuleConfig` | Module-scoped configuration ([details](Modules-Config)). |
 | `owncast_client` | `OwncastClient` | Owncast Integration API client ([details](Modules-Owncast-API)). |
 | `storage` | `ModuleStorage` | Per-module SQLite storage ([details](Modules-Storage)). |
@@ -30,6 +30,8 @@ async def setup(ctx: ModuleContext) -> None:
 | `logger` | `logging.Logger` | Logger named `owlbot.modules.<module_name>`. Auto-derived from `module_name`. |
 
 `ModuleContext` is a dataclass. All fields except `logger` are set during construction. `logger` is derived from `module_name` in `__post_init__`.
+
+The service wrapper types (`ModuleCommands`, `ModuleEvents`, `ModuleRoutes`) are importable from `owlbot.api` for use in type annotations on helper functions:
 
 ## EventContext\[E\]
 

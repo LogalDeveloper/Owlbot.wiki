@@ -92,7 +92,14 @@ async def setup(ctx: ModuleContext) -> None:
     )
 ```
 
-`ctx.events.register()` takes a handler function, a tuple of event types, and an optional priority. `ctx.events.unregister()` is available for removing handlers mid-runtime.
+### Available Methods
+
+| Method | Description |
+|--------|-------------|
+| `ctx.events.register(handler, event_types, priority=...)` | Register a handler for one or more event types. The module name is automatically supplied. |
+| `ctx.events.unregister(handler)` | Remove a handler from all event types. Only works for handlers owned by the calling module. |
+| `ctx.events.get(event_type)` | Get handlers registered by this module for a specific event type. |
+| `ctx.events.module_events` | Property: all handlers registered by this module, grouped by event type. |
 
 ## Event Types
 

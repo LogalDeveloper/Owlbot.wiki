@@ -7,8 +7,8 @@ Owlbot logs startup information, errors, and runtime activity to help with troub
 `INFO` logs high-level events: startup, configuration, module loading, and errors. `DEBUG` adds internal details like event dispatch, storage operations, and handler execution, which is useful for troubleshooting.
 
 ```bash
-owlbot        # INFO level
-owlbot -v     # DEBUG level
+uv run owlbot        # INFO level
+uv run owlbot -v     # DEBUG level
 ```
 
 ## File Logging
@@ -18,8 +18,8 @@ Setting `log_dir` causes Owlbot to write an `owlbot.log` file to that directory 
 The directory can be configured via the config file, environment variable, or CLI flag:
 
 ```bash
-owlbot -l logs/                   # CLI flag
-OWLBOT_LOG_DIR=logs/ owlbot      # environment variable
+uv run owlbot -l logs/                   # CLI flag
+OWLBOT_LOG_DIR=logs/ uv run owlbot      # environment variable
 ```
 
 ```yaml
@@ -35,5 +35,5 @@ If the directory does not exist, it is created automatically. If the path is not
 Owlbot uses a hierarchical naming scheme rooted at `owlbot`. Module loggers are named `owlbot.modules.<module_name>`, so log output from a module called `ping` appears as `owlbot.modules.ping`. This makes it straightforward to filter output with standard tools:
 
 ```bash
-owlbot -v | grep "owlbot.modules.ping"
+uv run owlbot -v | grep "owlbot.modules.ping"
 ```

@@ -95,4 +95,5 @@ modules:
 
 | Key | Default | Description |
 |-----|---------|-------------|
+| `default_cooldown` | `5` | Default cooldown in seconds for newly created custom commands. |
 | `max_nesting_depth` | `4` | Maximum nesting depth for placeholders. `$(` tokens encountered at or beyond this depth are treated as literal text. |

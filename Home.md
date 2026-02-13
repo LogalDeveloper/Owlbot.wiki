@@ -21,18 +21,20 @@ Owlbot's core is a framework for building and running modules. If the included m
 
 ### Prerequisites
 
-- **Python 3.10+**
+- **[uv](https://docs.astral.sh/uv/getting-started/installation/)** — handles Python and dependency management automatically
 - A running **Owncast 0.2.4** instance
 
 ### 1. Installation
 
-Install Owlbot and its dependencies using pip. This procedure assumes Owlbot is being installed on the same system as Owncast, but this is not a requirement.
+Clone the repository and install dependencies. This procedure assumes Owlbot is being installed on the same system as Owncast, but this is not a requirement.
 
 ```bash
-pip install git+https://git.logal.dev/LogalDeveloper/Owlbot.git@v1.0.0
+git clone --branch v1.0.0 https://git.logal.dev/LogalDeveloper/Owlbot.git
+cd Owlbot
+uv sync
 ```
 
-This also installs a set of default modules.
+`uv sync` installs the correct Python version, creates a virtual environment, and installs all dependencies. This also installs a set of default modules.
 
 ### 2. Access Token
 
@@ -65,7 +67,7 @@ These instructions assume Owlbot is running on the same system as Owncast.
 1. Run the below command to generate the webhook URL. This is used by Owncast to send events to Owlbot.
 
 ```
-$ owlbot --webhook-path
+$ uv run owlbot --webhook-path
 http://127.0.0.1:8081/webhook/TyeKM7ciVtaM0Zsb49akoRdJYKpdbxCD98neteUtU-c
 ```
 
@@ -100,10 +102,10 @@ stream.logal.dev {
 
 ### 6. Running
 
-Start Owlbot from the directory containing your `config.yaml`:
+Start Owlbot from the directory containing your `config.yaml`. `uv run` executes the command inside the project's virtual environment.
 
 ```bash
-owlbot
+uv run owlbot
 ```
 
 ### 7. Verify

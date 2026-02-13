@@ -125,6 +125,15 @@ Never use f-strings or string formatting for SQL parameters. This prevents SQL i
 
 Each handler invocation runs inside a single transaction. All storage operations within the handler share that transaction. If the handler completes normally, everything is committed together. If it raises an exception, everything is rolled back. No manual commit or rollback is needed.
 
+For finer-grained control within a handler, use the `transaction()` context manager to group operations that should succeed or fail together independently of the rest of the handler:
+
+```python
+async with ctx.storage.transaction():
+    await ctx.storage.execute("UPDATE balances SET amount = amount - ?", (cost,))
+    await ctx.storage.execute("INSERT INTO purchases (item) VALUES (?)", (item,))
+    # Both committed together on success, or both rolled back if either fails
+```
+
 ## Connection Pooling
 
 Storage uses a connection pool with lazy creation. Connections are created on-demand up to `pool_size` (default 4, configurable in `config.yaml` under `owlbot.pool_size`). WAL (Write-Ahead Logging) mode is enabled on all connections so concurrent readers and a single writer don't block each other.
