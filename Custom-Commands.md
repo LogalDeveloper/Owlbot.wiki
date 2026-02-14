@@ -2,7 +2,7 @@
 
 The `custom_commands` module lets moderators create, edit, and delete chat commands at runtime without code changes or restarts. Commands support a placeholder system for dynamic responses.
 
-This module is included with Owlbot and enabled by default.
+This is a built-in module that ships with Owlbot and is enabled by default.
 
 ## Quick Start
 

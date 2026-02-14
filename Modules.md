@@ -2,11 +2,18 @@
 
 Owlbot is a platform for building features on top of an Owncast server. It ships with a few built-in modules, but the same API they use is available for writing custom ones. The module system handles event parsing, storage, config, and HTTP so the code can focus on the actual logic.
 
-Modules live in the configured modules directory (default `modules/`) and can be single Python files or packages for more complex setups. Owlbot is built on asyncio, so all handlers are `async` functions.
+Owlbot has two kinds of modules:
+
+- **Built-in modules** ship inside the installed package and are loaded automatically. Updating Owlbot updates these modules. See the sidebar for the full list.
+- **User modules** live in the configured modules directory (default `modules/`).
+
+Both kinds use the same API. Owlbot is built on asyncio, so all handlers are `async` functions.
+
+If a user module has the same name as a built-in module, the user module takes precedence.
 
 ## Module Structure
 
-A module can take one of two forms:
+A user module can take one of two forms:
 
 **Single file** - one `.py` file in the modules directory. The module name is the filename without `.py`. This is the simplest option and works for most modules.
 
@@ -26,6 +33,8 @@ modules/
         templates/      # Jinja2 templates (see HTTP Routes)
             list.html
 ```
+
+Note that built-in modules do not appear in the user modules directory. The `modules/` directory is exclusively for custom modules.
 
 In both cases the module name determines its config namespace (`modules.<name>` in `config.yaml`), storage file (`data/<name>.db`), logger name (`owlbot.modules.<name>`), and route prefix (`/owlbot/<name>/`).
 

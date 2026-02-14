@@ -111,10 +111,10 @@ async def setup(ctx: ModuleContext) -> None:
 | `ctx.commands.prefix` | Property: the command prefix character (e.g., `"!"`). |
 | `ctx.commands.module_commands` | Property: dict of commands registered by this module only (maps name to `CommandInfo`). |
 
-`CommandInfo` has these fields:
+`CommandInfo` has these attributes:
 
-| Field | Type | Description |
-|-------|------|-------------|
+| Attribute | Type | Description |
+|-----------|------|-------------|
 | `name` | `str` | Canonical command name. |
 | `handler` | `CommandHandler` | The handler function. |
 | `module_name` | `str` | Module that owns this command. |

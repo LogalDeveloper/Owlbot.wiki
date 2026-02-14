@@ -2,7 +2,7 @@
 
 The `timers` module lets moderators create recurring chat messages that fire on a configurable interval with an optional minimum chat activity threshold.
 
-This module is included with Owlbot and enabled by default.
+This is a built-in module that ships with Owlbot and is enabled by default.
 
 ## Quick Start
 

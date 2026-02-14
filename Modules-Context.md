@@ -50,10 +50,10 @@ async def on_chat(ctx: EventContext[ChatEvent]) -> None:
     await ctx.owncast_client.send_message(f"{user} said: {message}")
 ```
 
-### Fields
+### Attributes
 
-| Field | Type | Description |
-|-------|------|-------------|
+| Attribute | Type | Description |
+|-----------|------|-------------|
 | `event` | `E` | The event that triggered this handler (e.g., `ChatEvent`, `UserJoinedEvent`). |
 | `module` | `ModuleContext` | The full module context with all services. |
 | `propagation_stopped` | `bool` | Whether propagation has been stopped for this event. |

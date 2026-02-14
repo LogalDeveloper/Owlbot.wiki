@@ -2,7 +2,7 @@
 
 The `quotes` module lets moderators save memorable quotes from chat and anyone can recall them at random.
 
-This module is included with Owlbot and enabled by default.
+This is a built-in module that ships with Owlbot and is enabled by default.
 
 ## Quick Start
 

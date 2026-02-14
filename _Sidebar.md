@@ -5,7 +5,7 @@
 
 ---
 
-**Included Modules**
+**Built-in Modules**
 * [Custom Commands](Custom-Commands)
 * [Quotes](Quotes)
 * [Timers](Timers)

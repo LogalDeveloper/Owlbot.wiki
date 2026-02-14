@@ -177,8 +177,8 @@ Each event type maps to a dataclass:
 
 `User` appears in most events and carries identity and permission data:
 
-| Field | Type | Description |
-|-------|------|-------------|
+| Attribute | Type | Description |
+|-----------|------|-------------|
 | `id` | `str` | Unique user identifier. |
 | `display_name` | `str` | Current display name. |
 | `display_color` | `int` | User's chat color. |

@@ -4,7 +4,9 @@ A module goes through a fixed sequence of stages from startup to shutdown.
 
 ## 1. Discovery
 
-On startup, the modules directory is scanned for Python files and packages. Discovered modules with `enabled: false` in the [config](Configuration) are skipped and do not progress beyond this stage.
+On startup, built-in modules are discovered from the package, then the user modules directory is scanned for Python files and packages. Discovered modules with `enabled: false` in the [config](Configuration) are skipped and do not progress beyond this stage.
+
+If a user module has the same name as a built-in module, the user module takes precedence and the built-in is skipped. This allows you to replace any built-in module with your own implementation by placing a module with the same name in your modules directory. When an override is detected, Owlbot logs an informational message indicating that the built-in module will be skipped. User modules are resolved in order of package form (`modules/<name>/__init__.py`) first, then single-file form (`modules/<name>.py`).
 
 ## 2. Import
 

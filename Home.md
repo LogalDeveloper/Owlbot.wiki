@@ -26,15 +26,18 @@ Owlbot's core is a framework for building and running modules. If the included m
 
 ### 1. Installation
 
-Clone the repository and install dependencies. This procedure assumes Owlbot is being installed on the same system as Owncast, but this is not a requirement.
+Create a directory for Owlbot, initialize a uv project, and install the package. This procedure assumes Owlbot is being installed on the same system as Owncast, but this is not a requirement.
 
 ```bash
-git clone --branch v1.0.0 https://git.logal.dev/LogalDeveloper/Owlbot.git
-cd Owlbot
-uv sync
+mkdir owlbot && cd owlbot
+uv init --no-readme
+uv add owlbot \
+  --default-index https://git.logal.dev/api/packages/LogalDeveloper/pypi/simple/ \
+  --index https://pypi.org/simple
+uv run owlbot init
 ```
 
-`uv sync` installs the correct Python version, creates a virtual environment, and installs all dependencies. This also installs a set of default modules.
+`uv add` installs the correct Python version, creates a virtual environment, and installs all dependencies. `owlbot init` creates a default `config.yaml`. Built-in modules ship with the package and are loaded automatically.
 
 ### 2. Access Token
 
@@ -46,13 +49,7 @@ uv sync
 
 ### 3. Configuration
 
-1. Copy the example config:
-
-```bash
-cp config.example.yaml config.yaml
-```
-
-2. Set the Owncast server URL and the access token from the previous step:
+Open `config.yaml` (created by `owlbot init` in step 1) and set the Owncast server URL and the access token from the previous step:
 
 ```yaml
 owncast:
@@ -102,7 +99,7 @@ stream.logal.dev {
 
 ### 6. Running
 
-Start Owlbot from the directory containing your `config.yaml`. `uv run` executes the command inside the project's virtual environment.
+Start Owlbot from the directory containing your `config.yaml`.
 
 ```bash
 uv run owlbot

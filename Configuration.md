@@ -2,20 +2,34 @@
 
 All configuration lives in a single YAML file (default `config.yaml`). It has three top-level sections: `owlbot` for core bot settings, `owncast` for the Owncast server connection, and `modules` for per-module settings.
 
-A complete example is provided in `config.example.yaml`. Copy it and adjust for the target environment:
+Run `owlbot init` to generate a default `config.yaml` if one does not already exist, then adjust the values for your setup.
 
-```bash
-cp config.example.yaml config.yaml
-```
+## Configuration Priority
 
-## Owlbot Settings
-
-These control the bot's web server, command system, storage, and handler behavior. Owlbot settings can be configured in the config file, environment variables, or CLI flags. When the same setting is specified in multiple places, the highest-priority source wins:
+Both `owlbot` and `owncast` settings can be configured in the config file, environment variables, or CLI flags. When the same setting is specified in multiple places, the highest-priority source wins:
 
 1. **CLI flag** (highest)
 2. **Environment variable**
 3. **Config file**
 4. **Default value** (lowest)
+
+Module settings are config-file-only and do not support environment variables or CLI flags.
+
+### CLI-Only Flags
+
+These flags control runtime behavior and exist outside the priority hierarchy. They do not correspond to config file settings.
+
+| Flag | Description |
+|------|-------------|
+| `-c`, `--config` | Path to config file (default: `config.yaml`). |
+| `-v`, `--verbose` | Enable verbose (DEBUG) logging. |
+| `--skip-api-check` | Skip Owncast API accessibility checks during startup. |
+| `--webhook-path` | Print the full webhook URL from config and exit. |
+| `--version` | Print the Owlbot version and exit. |
+
+## Owlbot Settings
+
+These control the bot's web server, command system, storage, and handler behavior.
 
 ```yaml
 owlbot:
@@ -38,7 +52,7 @@ owlbot:
 | `command_prefix` | `"!"` | `OWLBOT_COMMAND_PREFIX` | | Prefix character for chat commands (e.g., `!help`). |
 | `handler_timeout` | `30.0` | `OWLBOT_HANDLER_TIMEOUT` | | Maximum seconds a handler can run before it is cancelled and its storage changes rolled back. |
 | `storage_dir` | `"data"` | `OWLBOT_STORAGE_DIR` | `-s`, `--storage-dir` | Directory for per-module SQLite database files. Each module gets a `<module_name>.db` file here. Relative paths are resolved from the working directory. |
-| `modules_dir` | `"modules"` | `OWLBOT_MODULES_DIR` | `-m`, `--modules` | Directory containing Owlbot modules. Relative paths are resolved from the working directory. |
+| `modules_dir` | `"modules"` | `OWLBOT_MODULES_DIR` | `-m`, `--modules` | Directory for user-written modules. Built-in modules are loaded from the package regardless of this setting. Relative paths are resolved from the working directory. |
 | `pool_size` | `4` | `OWLBOT_POOL_SIZE` | | Maximum SQLite connections per module in the connection pool. Connections are created lazily as needed. |
 | `log_dir` | *(unset)* | `OWLBOT_LOG_DIR` | `-l`, `--log-dir` | Directory for the `owlbot.log` file. When set, logs are written to this directory in addition to stdout. When unset, logs go to stdout only. |
 | `webhook_secret` | *(auto-generated)* | `OWLBOT_WEBHOOK_SECRET` | | Secret token for the webhook URL path (`/webhook/<secret>`). A cryptographically secure value is generated on first run and saved back to the config file automatically. |
