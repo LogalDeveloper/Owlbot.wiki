@@ -139,7 +139,7 @@ async def status_page(ctx: RouteContext) -> web.Response:
     )
 ```
 
-Returning a `dict` automatically serializes to JSON. A `web.Response` gives full control over the output. See [HTTP Routes](Modules-Routes) for templates, URL building, and more.
+Returning a `dict` automatically serializes to JSON. A `web.Response` gives full control over the output. A `web.FileResponse` can serve static files directly from disk. See [HTTP Routes](Modules-Routes) for templates, URL building, and more.
 
 ## Context
 
@@ -225,7 +225,7 @@ async def joke(ctx: CommandContext) -> None:
 
 ### Route Responses
 
-Routes can return different response types depending on what's needed. A `dict` becomes JSON, and `web.Response` gives full control over the output:
+Routes can return different response types depending on what's needed. A `dict` becomes JSON, `web.Response` gives full control over the output, and `web.FileResponse` serves static files from disk:
 
 ```python
 from aiohttp import web

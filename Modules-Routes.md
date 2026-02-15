@@ -99,15 +99,18 @@ Routes are matched in registration order (first match wins). Routes defined with
 
 ## Response Types
 
-Route handlers support three return types:
+Route handlers support four return types:
 
 | Return Type | Behavior |
 |-------------|----------|
 | `dict` | Automatically serialized to JSON with `application/json` content type. |
 | `web.Response` | Returned as-is. Full control over status, headers, body. |
+| `web.FileResponse` | Serves a file from disk. Sets content type, length, and caching headers automatically. |
 | `None` | Returns a `204 No Content` response. |
 
 ```python
+from pathlib import Path
+
 from aiohttp import web
 from owlbot.api import RouteContext, on_route
 
@@ -120,6 +123,11 @@ async def api_data(ctx: RouteContext) -> dict:
 @on_route("/page")
 async def html_page(ctx: RouteContext) -> web.Response:
     return web.Response(text="<h1>Hello</h1>", content_type="text/html")
+
+# Static file:
+@on_route("/logo")
+async def logo(ctx: RouteContext) -> web.FileResponse:
+    return web.FileResponse(Path(__file__).parent / "static" / "logo.png")
 
 # No content:
 @on_route("/webhook", methods=["POST"])
