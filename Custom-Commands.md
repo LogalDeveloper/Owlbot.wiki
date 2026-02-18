@@ -35,6 +35,7 @@ Delete it when it's no longer needed:
 | `!deletecommand` | `!delcmd` | `!deletecommand !name` | Moderator | Delete a custom command. |
 | `!commandmodonly` | `!cmdmodonly` | `!commandmodonly !name <on\|off>` | Moderator | Toggle moderator-only access. |
 | `!resetcommand` | `!resetcmd` | `!resetcommand !name` | Moderator | Reset a command's use counter to 0. |
+| `!editcounter` | `!editcount` | `!editcounter name <value>` | Moderator | Set, increment, or decrement a named counter. |
 | `!commandcooldown` | `!cmdcooldown` | `!commandcooldown !name <seconds>` | Moderator | Set a cooldown in seconds (0 to disable). |
 | `!addalias` | | `!addalias !command !alias` | Moderator | Add an alias to an existing command. |
 | `!removealias` | | `!removealias !alias` | Moderator | Remove an alias from a command. |
@@ -175,6 +176,15 @@ The module serves a command list page at `/owlbot/custom_commands/list` showing 
 !addcommand !score Wins: $(getcount wins) | Losses: $(getcount losses)
 !addcommand !win We won! Total wins: $(count wins)
 !addcommand !loss We lost. Total losses: $(count losses)
+
+# Set a counter to an absolute value
+!editcounter deaths 0
+
+# Increment a counter
+!editcounter deaths +1
+
+# Decrement a counter
+!editcounter deaths -3
 
 # Nested placeholders: random range from arguments
 !addcommand !customrand $(rand $(1) $(2))

@@ -17,6 +17,7 @@ A quick listing of all commands included with Owlbot.
 | `!deletecommand` | `!delcmd` | Delete a custom command. |
 | `!commandmodonly` | `!cmdmodonly` | Toggle moderator-only access. |
 | `!resetcommand` | `!resetcmd` | Reset a command's use counter to 0. |
+| `!editcounter` | `!editcount` | Set, increment, or decrement a named counter. |
 | `!commandcooldown` | `!cmdcooldown` | Set a cooldown in seconds. |
 | `!addalias` | | Add an alias to a command. |
 | `!removealias` | | Remove an alias from a command. |
