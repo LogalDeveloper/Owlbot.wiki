@@ -105,6 +105,17 @@ modules:
     max_nesting_depth: 4
 ```
 
+#### Clips
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `cache_duration` | `300` | Seconds of recent stream footage to keep available for clipping. |
+| `min_clip_length` | `5` | Minimum clip length in seconds. |
+| `max_clip_length` | `120` | Maximum clip length in seconds. |
+| `clips_dir` | `"data/clips"` | Directory where saved clip files are stored. |
+| `session_expiry` | `900` | Seconds before an unused clip editor session expires. |
+| `grace_period` | `120` | Seconds to keep stream footage available after the stream stops. |
+
 #### Custom Commands
 
 | Key | Default | Description |

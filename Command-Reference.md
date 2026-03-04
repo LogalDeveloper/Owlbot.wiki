@@ -8,6 +8,16 @@ A quick listing of all commands included with Owlbot.
 |---------|---------|-------------|
 | `!about` | | Display bot version and project link. |
 
+## Clips
+
+| Command | Aliases | Description |
+|---------|---------|-------------|
+| `!clip` | | Create a clip from the current stream. |
+| `!clips` | | Send a link to the clips list page. |
+| `!delclip` | | Delete a clip by ID. |
+
+For more information, see [Clips](Clips).
+
 ## Custom Commands
 
 | Command | Aliases | Description |

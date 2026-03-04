@@ -6,6 +6,7 @@
 ---
 
 **Built-in Modules**
+* [Clips](Clips)
 * [Custom Commands](Custom-Commands)
 * [Quotes](Quotes)
 * [Timers](Timers)
