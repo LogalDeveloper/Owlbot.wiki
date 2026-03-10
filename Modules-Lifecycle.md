@@ -25,7 +25,7 @@ If the module defines a function decorated with `@on_setup`, it is called with a
 
 `@on_setup` is optional. Modules that only use decorator-based handlers and don't need storage or config can skip it entirely.
 
-If `@on_setup` raises an exception, the module is completely rolled back: any storage changes are undone, all registered handlers, commands, and routes are removed, and the module is unloaded. Other modules are not affected and continue loading normally.
+If `@on_setup` raises an exception, the module is fully cleaned up: all registered handlers, commands, and routes are removed, storage is closed, and the module is unloaded. Other modules are not affected and continue loading normally. Any storage operations that already completed (such as `CREATE TABLE`) will have been committed independently.
 
 ## 4. Runtime
 

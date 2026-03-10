@@ -14,7 +14,7 @@ Owlbot's core is a framework for building and running modules. If the included m
 - **[Modular architecture](Modules)**: Each module is a single Python file or package. Add, remove, or disable modules independently.
 - **[Event system](Modules-Events)**: React to chat messages, user joins/parts, stream start/stop, name changes, and moderation events.
 - **[Command system](Modules-Commands)**: Register chat commands with permissions, cooldowns, and aliases.
-- **[Per-module storage](Modules-Storage)**: Each module gets its own SQLite database with automatic transaction management.
+- **[Per-module storage](Modules-Storage)**: Each module gets its own SQLite database with automatic connection management.
 - **[YAML configuration](Modules-Config)**: One config file for the bot and all modules.
 - **[HTTP routes](Modules-Routes)**: Modules can serve web pages, APIs, and webhooks.
 

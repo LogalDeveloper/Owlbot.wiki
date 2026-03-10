@@ -1,6 +1,6 @@
 # Modules - Storage
 
-Each module gets its own SQLite database file, isolated from other modules. Storage is accessed through `ctx.storage`. The API is async and handles connection pooling, WAL mode, and transaction management automatically. Queries are written in standard SQL.
+Each module gets its own SQLite database file, isolated from other modules. Storage is accessed through `ctx.storage`. The API is async and handles connection pooling and WAL mode automatically. Each operation auto-commits independently; use `transaction()` when you need atomicity across multiple operations. Queries are written in standard SQL.
 
 ## Schema Setup
 
@@ -123,9 +123,9 @@ Never use f-strings or string formatting for SQL parameters. This prevents SQL i
 
 ## Transactions
 
-Each handler invocation runs inside a single transaction. All storage operations within the handler share that transaction. If the handler completes normally, everything is committed together. If it raises an exception, everything is rolled back. No manual commit or rollback is needed.
+Each storage operation auto-commits independently. A call to `execute()`, `fetch_one()`, or any other query method acquires a connection, commits on success (or rolls back on failure), and releases the connection immediately. No connection is held between calls.
 
-For finer-grained control within a handler, use the `transaction()` context manager to group operations that should succeed or fail together independently of the rest of the handler:
+When multiple operations must succeed or fail together, use the `transaction()` context manager:
 
 ```python
 async with ctx.storage.transaction():
@@ -133,6 +133,8 @@ async with ctx.storage.transaction():
     await ctx.storage.execute("INSERT INTO purchases (item) VALUES (?)", (item,))
     # Both committed together on success, or both rolled back if either fails
 ```
+
+Outside of a `transaction()` block, each operation is its own atomic unit. A handler that calls `execute()` three times makes three independent commits.
 
 ## Connection Pooling
 
