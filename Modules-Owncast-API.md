@@ -8,6 +8,8 @@ This is always available. It uses Bearer token authentication (the `access_token
 
 ### Sending Messages
 
+All message-sending methods HTML-escape the body by default to prevent injection when echoing user-originated content. Markdown syntax is unaffected by escaping and will be rendered normally by Owncast. Pass `unsanitized=True` to send raw HTML intentionally.
+
 ```python
 # Regular chat message (visible to everyone):
 await ctx.owncast_client.send_message("Hello, chat!")
@@ -23,6 +25,9 @@ await ctx.owncast_client.send_system_message_to_client(
     client_id=event.client_id,
     body="Only this client can see this."
 )
+
+# Send raw HTML (opt out of escaping):
+await ctx.owncast_client.send_message("<b>bold html</b>", unsanitized=True)
 ```
 
 ### Moderation
@@ -63,10 +68,10 @@ clients = await ctx.owncast_client.get_connected_clients()
 | Method | Description |
 |--------|-------------|
 | `base_url` | Property: the Owncast server base URL. |
-| `send_message(body)` | Send a chat message visible to all. |
-| `send_system_message(body)` | Send a system message visible to all. |
-| `send_action(body)` | Send an action message (like IRC `/me`). |
-| `send_system_message_to_client(client_id, body)` | Send a private system message to one client. |
+| `send_message(body, *, unsanitized=False)` | Send a chat message visible to all. Body is HTML-escaped unless `unsanitized=True`. |
+| `send_system_message(body, *, unsanitized=False)` | Send a system message visible to all. Body is HTML-escaped unless `unsanitized=True`. |
+| `send_action(body, *, unsanitized=False)` | Send an action message (like IRC `/me`). Body is HTML-escaped unless `unsanitized=True`. |
+| `send_system_message_to_client(client_id, body, *, unsanitized=False)` | Send a private system message to one client. Body is HTML-escaped unless `unsanitized=True`. |
 | `set_message_visibility(message_ids, visible)` | Hide or show messages. |
 | `set_stream_title(title)` | Update the stream title. |
 | `get_status()` | Get public server status dict. |

@@ -87,7 +87,7 @@ from owlbot.api import EventContext, EventType, ChatEvent, on_event
 @on_event(EventType.CHAT)
 async def on_chat(ctx: EventContext[ChatEvent]) -> None:
     # The event itself:
-    message = ctx.event.body
+    message = ctx.event.raw_body
     user = ctx.event.user.display_name
 
     # Services (proxied from ModuleContext):

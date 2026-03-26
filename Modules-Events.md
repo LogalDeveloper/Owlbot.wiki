@@ -13,7 +13,7 @@ from owlbot.api import EventContext, EventType, ChatEvent, on_event
 
 @on_event(EventType.CHAT)
 async def keyword_alert(ctx: EventContext[ChatEvent]) -> None:
-    if "help" in ctx.event.body.lower():
+    if "help" in ctx.event.raw_body.lower():
         await ctx.owncast_client.send_system_message("A moderator will be with you shortly!")
 ```
 
@@ -49,7 +49,7 @@ from owlbot.api import on_event, EventContext, EventType, ChatEvent, Priority
 
 @on_event(EventType.CHAT, priority=Priority.HIGHEST)
 async def spam_filter(ctx: EventContext[ChatEvent]) -> None:
-    if "buy cheap" in ctx.event.body.lower():
+    if "buy cheap" in ctx.event.raw_body.lower():
         await ctx.owncast_client.set_message_visibility([ctx.event.message_id], visible=False)
 ```
 
@@ -62,7 +62,7 @@ Any event handler can stop the event from reaching remaining handlers by calling
 ```python
 @on_event(EventType.CHAT, priority=Priority.HIGHEST)
 async def spam_filter(ctx: EventContext[ChatEvent]) -> None:
-    if "buy cheap" in ctx.event.body.lower():
+    if "buy cheap" in ctx.event.raw_body.lower():
         await ctx.owncast_client.set_message_visibility([ctx.event.message_id], visible=False)
         ctx.stop_propagation("Spam detected")
 ```
@@ -123,8 +123,8 @@ Each event type maps to a dataclass:
 |-------|------|-------------|
 | `user` | `User` | The user who sent the message. |
 | `client_id` | `int` | Numeric client ID. |
-| `body` | `str` | Message text (HTML `<p>` tags stripped). |
-| `raw_body` | `str` | Original unprocessed message body. |
+| `body` | `str` | Rendered HTML from Owncast (markdown converted, custom emotes as `<img>` tags, outer `<p>` wrapper stripped). |
+| `raw_body` | `str` | Original user input before Owncast rendering. |
 | `message_id` | `str` | Unique message identifier. |
 | `is_visible` | `bool` | Whether the message is visible. |
 | `timestamp` | `datetime \| None` | When the message was sent. |
