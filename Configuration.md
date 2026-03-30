@@ -109,11 +109,11 @@ modules:
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `cache_duration` | `300` | Seconds of recent stream footage to keep available for clipping. |
+| `cache_duration` | `300` | How far back (in seconds) viewers can clip from the live stream. |
 | `min_clip_length` | `5` | Minimum clip length in seconds. |
 | `max_clip_length` | `120` | Maximum clip length in seconds. |
 | `clips_dir` | `"data/clips"` | Directory where saved clip files are stored. |
-| `session_expiry` | `900` | Seconds before an unused clip editor session expires. |
+| `session_expiry` | `900` | Seconds before a clip editing session expires if unused. |
 | `grace_period` | `120` | Seconds to keep stream footage available after the stream stops. |
 
 #### Custom Commands
@@ -121,4 +121,4 @@ modules:
 | Key | Default | Description |
 |-----|---------|-------------|
 | `default_cooldown` | `5` | Default cooldown in seconds for newly created custom commands. |
-| `max_nesting_depth` | `4` | Maximum nesting depth for placeholders. `$(` tokens encountered at or beyond this depth are treated as literal text. |
+| `max_nesting_depth` | `4` | Maximum nesting depth for placeholders in command responses. |
