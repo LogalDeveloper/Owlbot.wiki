@@ -8,6 +8,7 @@
 **Built-in Modules**
 * [Clips](Clips)
 * [Custom Commands](Custom-Commands)
+* [Emoji Wall](Emoji-Wall)
 * [Quotes](Quotes)
 * [Timers](Timers)
 
