@@ -1,6 +1,6 @@
 # Modules - Storage
 
-Each module gets its own SQLite database file, isolated from other modules. Storage is accessed through `ctx.storage`. The API is async and handles connection pooling and WAL mode automatically. Each operation auto-commits independently; use `transaction()` when you need atomicity across multiple operations. Queries are written in standard SQL.
+Each module gets its own SQLite database file, isolated from other modules. Storage is accessed through `ctx.storage`. The API is async with a single lazy connection per module. Each operation auto-commits independently; use `transaction()` when you need atomicity across multiple operations. Queries are written in standard SQL.
 
 ## Schema Setup
 
@@ -123,7 +123,7 @@ Never use f-strings or string formatting for SQL parameters. This prevents SQL i
 
 ## Transactions
 
-Each storage operation auto-commits independently. A call to `execute()`, `fetch_one()`, or any other query method acquires a connection, commits on success (or rolls back on failure), and releases the connection immediately. No connection is held between calls.
+Each storage operation auto-commits independently. A call to `execute()`, `fetch_one()`, or any other query method commits on success or rolls back on failure. No transaction state is held between calls.
 
 When multiple operations must succeed or fail together, use the `transaction()` context manager:
 
@@ -135,12 +135,6 @@ async with ctx.storage.transaction():
 ```
 
 Outside of a `transaction()` block, each operation is its own atomic unit. A handler that calls `execute()` three times makes three independent commits.
-
-## Connection Pooling
-
-Storage uses a connection pool with lazy creation. Connections are created on-demand up to `pool_size` (default 4, configurable in `config.yaml` under `owlbot.pool_size`). WAL (Write-Ahead Logging) mode is enabled on all connections so concurrent readers and a single writer don't block each other.
-
-The pool is per-module; each module's database has its own pool. Connection management is fully automatic.
 
 ## Error Handling
 
