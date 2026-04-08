@@ -35,6 +35,17 @@ For more information, see [Clips](Clips).
 
 For more information, see [Custom Commands](Custom-Commands).
 
+## Polls
+
+| Command | Aliases | Description |
+|---------|---------|-------------|
+| `!poll` | | Start the poll creation process. Sends a private link to the creation form. |
+| `!vote` | | Vote in the active poll. With a number, votes directly (single-select only). Without arguments, sends a voting page link. |
+| `!endpoll` | | End the active poll early and announce results. |
+| `!cancelpoll` | | Cancel the active poll without saving results. |
+
+For more information, see [Polls](Polls).
+
 ## Quotes
 
 | Command | Aliases | Description |

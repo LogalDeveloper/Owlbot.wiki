@@ -9,6 +9,7 @@
 * [Clips](Clips)
 * [Custom Commands](Custom-Commands)
 * [Emoji Wall](Emoji-Wall)
+* [Polls](Polls)
 * [Quotes](Quotes)
 * [Timers](Timers)
 
