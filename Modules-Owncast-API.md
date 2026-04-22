@@ -116,7 +116,7 @@ if ctx.admin_client is None:
     return
 ```
 
-The admin client extends `OwncastClient` (so it inherits all the integration methods) and adds admin-only endpoints using HTTP Basic Auth. It also raises `OwncastError` on failure.
+Admin API methods raise `OwncastError` on failure, same as the integration client.
 
 ### Status and Monitoring
 
