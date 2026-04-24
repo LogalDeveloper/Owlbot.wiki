@@ -25,7 +25,7 @@ Owlbot's core is a framework for building and running modules. If the included m
 ### Prerequisites
 
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)** — handles Python and dependency management automatically
-- A running **Owncast 0.2.4** instance
+- A running **Owncast 0.2.5** instance
 - **[ffmpeg](https://ffmpeg.org/)** *(optional)* — required by the clips module for video processing. If not installed, the clips module will not load but all other modules will work normally.
 
 ### 1. Installation
