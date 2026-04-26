@@ -140,7 +140,7 @@ Each event type maps to a dataclass:
 **NameChangedEvent**
 | Field | Type | Description |
 |-------|------|-------------|
-| `user` | `User` | The user (with the *old* display name in `user.display_name`). |
+| `user` | `User` | The user after the rename. `user.display_name` already reflects the new display name. |
 | `client_id` | `int` | Numeric client ID. |
 | `new_name` | `str` | The new display name. |
 | `event_id` | `str` | Unique event identifier. |
