@@ -141,6 +141,8 @@ async def status_page(ctx: RouteContext) -> web.Response:
 
 Returning a `dict` automatically serializes to JSON. A `web.Response` gives full control over the output. A `web.FileResponse` can serve static files directly from disk. See [HTTP Routes](Modules-Routes) for templates, URL building, and more.
 
+Routes can also be protected so only connected, authenticated, or moderator Owncast users can access them. See [Protected Routes](Modules-Routes#protected-routes) for the browser session flow.
+
 ## Context
 
 Every handler receives a context object (`ctx`) as its only argument. The context is the gateway to all of Owlbot's services: sending messages, querying the database, reading config, making HTTP requests, and more.

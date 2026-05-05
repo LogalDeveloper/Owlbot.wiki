@@ -230,6 +230,56 @@ async def test_status_route(
 
 Route URLs follow the `/owlbot/<module_name>/<path>` pattern used in production. Setting `module_pkg` also wires a real `ModuleTemplates` into `module_context.templates`, so route handlers that call `ctx.templates.render(...)` work without any extra setup.
 
+### Testing Protected Routes
+
+The `route_client` fixture includes Owlbot's connect routes and keeps cookies between requests, so protected route tests can use the same flow as a browser. Dispatch a command for a test user, redeem the generated session URL with `route_client`, then request the protected route:
+
+```python
+from aiohttp.test_utils import TestClient
+from owlbot.api import CommandContext, EventType, ModuleContext, RouteContext
+from owlbot.testing import make_chat_event, make_user
+
+
+async def test_protected_route(
+    event_dispatcher,
+    module_context: ModuleContext,
+    route_client: TestClient,
+) -> None:
+    session_urls: list[str] = []
+
+    async def handler(ctx: RouteContext) -> dict[str, str]:
+        assert ctx.session is not None
+        return {"user_id": ctx.session.user.id}
+
+    async def send_link(ctx: CommandContext) -> None:
+        session_urls.append(ctx.session_url_for("/secure"))
+
+    module_context.routes.register(
+        "/secure",
+        handler,
+        requires_authenticated=True,
+    )
+    module_context.commands.register("secure", send_link)
+
+    event = make_chat_event(
+        raw_body="!secure",
+        user=make_user(id="alice", is_authenticated=True),
+    )
+    await event_dispatcher.dispatch(EventType.CHAT, event)
+
+    session_url = session_urls[0]
+    path = session_url.removeprefix(module_context.config.public_base_url)
+
+    redeem = await route_client.get(path, allow_redirects=False)
+    assert redeem.status == 302
+
+    resp = await route_client.get("/owlbot/test_module/secure")
+    assert resp.status == 200
+    assert await resp.json() == {"user_id": "alice"}
+```
+
+Use `make_user(is_authenticated=True)` or `make_user(is_moderator=True)` to build users that pass the matching route guards. If you only need to assert that a protected page rejects an unconnected browser, request the route directly without redeeming a session URL first.
+
 ### Using Storage
 
 The `storage` fixture provides a real `ModuleStorage` backed by an in-memory SQLite database. It behaves identically to production storage but does not write to disk, so each test starts with a clean database. A module that creates its schema at startup:

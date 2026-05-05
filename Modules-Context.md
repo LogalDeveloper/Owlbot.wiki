@@ -145,6 +145,12 @@ async def greet(ctx: CommandContext) -> None:
 | `chat_event` | `ChatEvent` | The original chat event. |
 | `user` | `User` | The user who invoked the command (shortcut to `chat_event.user`). |
 
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| `session_url_for(path)` | Build a one-time connect URL for one of this module's routes, tied to the command user. Available in command handlers; use this when sending links to protected routes. |
+
 All `ModuleContext` services are available directly on `ctx` (see [Proxied Properties](#proxied-properties) below).
 
 ## RouteContext
@@ -166,9 +172,23 @@ async def stats_page(ctx: RouteContext) -> dict:
 |-------|------|-------------|
 | `request` | `aiohttp.web.Request` | The aiohttp request object. Access query params, body, headers, path info, etc. |
 | `match_info` | `dict[str, str]` | Captured path parameters from `{name}` patterns. Empty dict for plain routes. |
+| `session` | `BrowserSession \| None` | Connected browser session for this request, if one was provided. Protected routes can use this to read the linked Owncast user. |
 | `module` | `ModuleContext` | The full module context with all services. |
 
 All `ModuleContext` services are available directly on `ctx` (see [Proxied Properties](#proxied-properties) below).
+
+### BrowserSession
+
+`ctx.session` is set when the browser has an active Owlbot session. Routes that use `requires_session=True`, `requires_authenticated=True`, or `requires_moderator=True` only run after the required session check passes, so `ctx.session` is available inside those handlers.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `user` | `User` | Owncast user linked to this browser session. |
+| `expires_at` | `datetime` | When the session expires. |
+| `is_authenticated` | `bool` | Whether the linked user is authenticated. |
+| `is_moderator` | `bool` | Whether the linked user has the MODERATOR scope. |
+
+For public routes, `ctx.session` may be `None`. Check it before reading session fields unless the route is protected. See [Protected Routes](Modules-Routes#protected-routes) for the route flags and session caveats.
 
 ## Proxied Properties
 
@@ -179,7 +199,7 @@ All `ModuleContext` services are available directly on `ctx` (see [Proxied Prope
 The only differences between the three context types are the handler-specific fields:
 
 - **EventContext** adds `.event` (the triggering event) and propagation control.
-- **CommandContext** adds `.command_event` (parsed command data) and convenience properties for command/args/user.
-- **RouteContext** adds `.request` (the HTTP request).
+- **CommandContext** adds `.command_event` (parsed command data), convenience properties for command/args/user, and `.session_url_for()`.
+- **RouteContext** adds `.request` (the HTTP request) and `.session` (the connected browser session, if any).
 
 Utility functions that need to work across handler types can accept `ModuleContext` directly, since all three contexts expose it via `.module`.

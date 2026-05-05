@@ -21,6 +21,9 @@ async def stats(ctx: RouteContext) -> dict:
 | `path` | `str` | *(required)* | URL path relative to the module's namespace. |
 | `methods` | `list[str] \| None` | `["GET"]` | HTTP methods to accept. |
 | `streaming` | `bool` | `False` | If `True`, the handler runs without a timeout. Use for long-lived connections like SSE streams. The handler is responsible for its own keepalives, idle detection, and cleanup. |
+| `requires_session` | `bool` | `False` | If `True`, the request must come from a browser connected to an Owncast user. |
+| `requires_authenticated` | `bool` | `False` | If `True`, the connected Owncast user must be authenticated. Implies `requires_session`. |
+| `requires_moderator` | `bool` | `False` | If `True`, the connected Owncast user must have the MODERATOR scope. Implies `requires_session`. |
 
 A route that accepts multiple methods:
 
@@ -193,6 +196,62 @@ url = ctx.routes.url_for("/list")
 
 This uses the `public_base_url` from config. If not set, it falls back to `owncast.url`. Set `public_base_url` if Owlbot is hosted on a different domain than your Owncast instance.
 
+## Protected Routes
+
+Routes that need to know which chat user is visiting can require an Owlbot browser session. A browser session is created when a viewer runs the built-in `!connect` command in chat and opens the private link, or when your module sends them a session URL with `ctx.session_url_for()` from a command.
+
+`requires_session=True` only requires a linked browser session. Use `requires_authenticated=True` when the page should only be available to logged-in Owncast users. Use `requires_moderator=True` when it should only be available to moderators.
+
+```python
+from aiohttp import web
+from markupsafe import escape
+from owlbot.api import RouteContext, on_route
+
+@on_route("/panel", requires_moderator=True)
+async def moderator_panel(ctx: RouteContext) -> web.Response:
+    assert ctx.session is not None
+    # Display names are user-controlled. Escape them directly or render
+    # through Jinja templates so autoescape handles it.
+    name = escape(ctx.session.user.display_name)
+    return web.Response(
+        text=f"<h1>Moderator panel for {name}</h1>",
+        content_type="text/html",
+    )
+```
+
+If a request does not have a usable session, Owlbot returns a connection page explaining that the viewer should run `!connect` in chat. The handler is not called. If a session exists but fails the authentication or moderator check, Owlbot returns a permission page instead.
+
+When a protected route runs, `ctx.session` contains the linked Owncast user snapshot:
+
+| Property | Description |
+|----------|-------------|
+| `ctx.session.user` | The Owncast `User` tied to this browser session. |
+| `ctx.session.is_authenticated` | Whether that user was authenticated in the latest user snapshot Owlbot has seen. |
+| `ctx.session.is_moderator` | Whether that user had the MODERATOR scope in the latest user snapshot Owlbot has seen. |
+| `ctx.session.expires_at` | When the browser session expires. |
+
+### Sending Session URLs
+
+Call `ctx.session_url_for(path)` from a command handler when you need to link to a protected page. Use it instead of `ctx.routes.url_for(path)` so Owlbot can link the browser session to the user who invoked the command. It accepts the same module-relative paths as `url_for()`, but returns a one-time `/owlbot/connect/<token>` URL for that user. When the user opens that link, Owlbot creates their browser session and redirects them to the route path you provided.
+
+For example:
+
+```python
+from owlbot.api import CommandContext, on_command
+
+@on_command("panel", requires_moderator=True)
+async def send_panel_link(ctx: CommandContext) -> None:
+    url = ctx.session_url_for("/panel")
+    await ctx.owncast_client.send_system_message_to_client(
+        ctx.chat_event.client_id,
+        f"Open your moderator panel: {url}",
+    )
+```
+
+The path is module-relative (`"/panel"` or `"panel"`), not a full `/owlbot/...` path.
+
+> **Warning:** Owncast does not send webhook events when a user's authentication or moderator status changes. Owlbot updates session user data when it sees a later event for that user, and sessions expire after one hour by default. This means permission changes may take up to the session lifetime, or the next user event, to affect already-connected browsers.
+
 ## Templates
 
 Every module has access to a Jinja2 template environment via `ctx.templates`. Templates are loaded from the module's `templates/` directory first, then from Owlbot's core templates (which includes a Bootstrap `base.html`). Autoescape is enabled by default.
@@ -301,7 +360,7 @@ async def setup(ctx: ModuleContext) -> None:
 
 | Method | Description |
 |--------|-------------|
-| `ctx.routes.register(path, handler, methods=..., streaming=...)` | Register a route. Accepts the same parameters as `@on_route`. Returns `RouteInfo`. |
+| `ctx.routes.register(path, handler, methods=..., streaming=..., requires_session=..., requires_authenticated=..., requires_moderator=...)` | Register a route. Accepts the same parameters as `@on_route`. Returns `RouteInfo`. |
 | `ctx.routes.unregister(path)` | Remove all handlers at the path. Returns `True` if found. |
 | `ctx.routes.unregister(path, method=...)` | Remove only the handler covering that method. Returns `True` if found. |
 | `ctx.routes.get(path)` | Get all handlers at the path. Returns `list[RouteInfo]`. |
@@ -321,3 +380,6 @@ async def setup(ctx: ModuleContext) -> None:
 | `handler` | `RouteHandler` | The handler function. |
 | `module_name` | `str` | Module that owns this route. |
 | `streaming` | `bool` | Whether the handler bypasses the timeout. |
+| `requires_session` | `bool` | Whether the route requires a connected browser session. |
+| `requires_authenticated` | `bool` | Whether the route requires an authenticated Owncast user. |
+| `requires_moderator` | `bool` | Whether the route requires the MODERATOR scope. |

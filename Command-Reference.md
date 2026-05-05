@@ -7,6 +7,7 @@ A quick listing of all commands included with Owlbot.
 | Command | Aliases | Description |
 |---------|---------|-------------|
 | `!about` | | Display bot version and project link. |
+| `!connect` | | Send a private link to connect your browser to your Owncast chat user for protected Owlbot pages. |
 
 ## Clips
 

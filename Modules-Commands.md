@@ -67,6 +67,24 @@ Two permission gates are available:
 
 When a permission check fails, a private system message is sent to the user explaining why. The command handler is not called. No error is raised; other viewers see nothing happen.
 
+## Links to Protected Routes
+
+If a command sends a user to one of your module's protected routes, use `ctx.session_url_for(path)` instead of `ctx.routes.url_for(path)`. The generated URL is tied to the user who ran the command and connects their browser before redirecting to the route.
+
+```python
+from owlbot.api import CommandContext, on_command
+
+@on_command("settings", requires_moderator=True)
+async def settings(ctx: CommandContext) -> None:
+    url = ctx.session_url_for("/settings")
+    await ctx.owncast_client.send_system_message_to_client(
+        ctx.chat_event.client_id,
+        f"Open settings: {url}",
+    )
+```
+
+Use plain `ctx.routes.url_for(path)` for public pages. See [Protected Routes](Modules-Routes#protected-routes) for route-level session and permission checks.
+
 ## Cooldowns
 
 Cooldowns are global per-command, not per-user. Setting `cooldown=10` means the command can only fire once every 10 seconds regardless of who invokes it. This uses `time.monotonic()` internally so it's not affected by clock changes.
