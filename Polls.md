@@ -42,7 +42,7 @@ When the timer expires (or you type `!endpoll`), the winner is announced and a r
 
 ## Creating a Poll
 
-Type `!poll` to receive a private message with a link to the poll creation form. The link expires after 15 minutes if not used. The form has the following fields:
+Type `!poll` to receive a private message with a protected link to the poll creation form. The connection link expires after 5 minutes if not opened. The form has the following fields:
 
 - **Question** - the poll question (required)
 - **Options** - between 2 and 10 answer options
@@ -63,7 +63,7 @@ For multi-select polls, bare number voting and `!vote <number>` are not availabl
 
 ### On the Web
 
-`!vote` (with no argument) sends a private link to the voting page. The page shows:
+`!vote` (with no argument) sends a private protected link to the voting page. The page shows:
 
 - The question and options with radio buttons (single-select) or checkboxes (multi-select)
 - A countdown timer synced with the server
