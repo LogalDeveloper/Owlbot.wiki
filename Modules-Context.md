@@ -107,6 +107,7 @@ async def on_chat(ctx: EventContext[ChatEvent]) -> None:
 | Method | Description |
 |--------|-------------|
 | `stop_propagation(reason=None)` | Stops the event from reaching remaining handlers. See [Event System](Modules-Events). |
+| `session_url_for(path)` | Build a one-time connect URL for one of this module's routes, tied to `ctx.event.user`. Available only when the event has a `user` field. |
 
 All `ModuleContext` services are available directly on `ctx` (see [Proxied Properties](#proxied-properties) below).
 
@@ -149,7 +150,7 @@ async def greet(ctx: CommandContext) -> None:
 
 | Method | Description |
 |--------|-------------|
-| `session_url_for(path)` | Build a one-time connect URL for one of this module's routes, tied to the command user. Available in command handlers; use this when sending links to protected routes. |
+| `session_url_for(path)` | Build a one-time connect URL for one of this module's routes, tied to the command user. Use this when sending links to protected routes. |
 
 All `ModuleContext` services are available directly on `ctx` (see [Proxied Properties](#proxied-properties) below).
 
@@ -198,8 +199,8 @@ For public routes, `ctx.session` may be `None`. Check it before reading session 
 
 The only differences between the three context types are the handler-specific fields:
 
-- **EventContext** adds `.event` (the triggering event) and propagation control.
-- **CommandContext** adds `.command_event` (parsed command data), convenience properties for command/args/user, and `.session_url_for()`.
+- **EventContext** adds `.event` (the triggering event), propagation control, and `.session_url_for()` for events with a `user` field.
+- **CommandContext** adds `.command_event` (parsed command data), convenience properties for command/args/user, and `.session_url_for()` through the underlying chat event.
 - **RouteContext** adds `.request` (the HTTP request) and `.session` (the connected browser session, if any).
 
 Utility functions that need to work across handler types can accept `ModuleContext` directly, since all three contexts expose it via `.module`.

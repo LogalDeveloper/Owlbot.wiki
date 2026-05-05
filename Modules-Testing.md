@@ -232,7 +232,7 @@ Route URLs follow the `/owlbot/<module_name>/<path>` pattern used in production.
 
 ### Testing Protected Routes
 
-The `route_client` fixture includes Owlbot's connect routes and keeps cookies between requests, so protected route tests can use the same flow as a browser. Dispatch a command for a test user, redeem the generated session URL with `route_client`, then request the protected route:
+The `route_client` fixture includes Owlbot's connect routes and keeps cookies between requests, so protected route tests can use the same flow as a browser. Dispatch a command or user-bearing event for a test user, redeem the generated session URL with `route_client`, then request the protected route:
 
 ```python
 from aiohttp.test_utils import TestClient

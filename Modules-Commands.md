@@ -83,7 +83,7 @@ async def settings(ctx: CommandContext) -> None:
     )
 ```
 
-Use plain `ctx.routes.url_for(path)` for public pages. See [Protected Routes](Modules-Routes#protected-routes) for route-level session and permission checks.
+Use plain `ctx.routes.url_for(path)` for public pages. Use `ctx.session_url_for(path)` for pages that require a browser session, authentication, or moderator access. See [Protected Routes](Modules-Routes#protected-routes) for route-level session and permission checks.
 
 ## Cooldowns
 
