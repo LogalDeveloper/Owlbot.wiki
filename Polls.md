@@ -94,7 +94,7 @@ For polls longer than 60 seconds, Owlbot sends a reminder to chat when 60 second
 
 ### User Join Notification
 
-When you join chat while a poll is active, you receive a private message with the poll question, options, and instructions on how to vote.
+When you join chat while a poll is active, you receive a private message with the poll question, options, and a protected link to vote. If you have already voted, the link takes you back to the live results.
 
 ### Stream Grace Period
 
