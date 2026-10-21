@@ -35,9 +35,7 @@ Create a directory for Owlbot, set up a virtual environment, and install the pac
 ```bash
 mkdir owlbot && cd owlbot
 uv venv --python 3.14
-uv pip install owlbot \
-  --default-index https://git.logal.dev/api/packages/LogalDeveloper/pypi/simple/ \
-  --index https://pypi.org/simple
+uv pip install owlbot
 uv run owlbot init
 ```
 

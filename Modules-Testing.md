@@ -7,9 +7,7 @@ Owlbot includes a pytest plugin for testing modules without a running Owncast se
 Install Owlbot with the `testing` extra:
 
 ```bash
-uv pip install owlbot[testing] \
-  --default-index https://git.logal.dev/api/packages/LogalDeveloper/pypi/simple/ \
-  --index https://pypi.org/simple
+uv pip install owlbot[testing]
 ```
 
 This pulls in `pytest`, `pytest-asyncio`, `pytest-aiohttp`, and `aioresponses`.
